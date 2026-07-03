@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "roads",
+"features": [
+  { "type": "Feature", "properties": { "name_long": "Long Road Name Avenue", "name_short": "LRA" }, "geometry": { "type": "LineString", "coordinates": [ [ 0.0, 0.0 ], [ 0.1, 0.0 ] ] } },
+  { "type": "Feature", "properties": { "name_long": "Medium Street Boulevard", "name_short": "MSB" }, "geometry": { "type": "LineString", "coordinates": [ [ 0.0, 0.01 ], [ 0.02, 0.01 ] ] } },
+  { "type": "Feature", "properties": { "name_long": "Very Long Expressway Connection", "name_short": "VLEC" }, "geometry": { "type": "LineString", "coordinates": [ [ 0.0, 0.02 ], [ 0.005, 0.02 ] ] } },
+  { "type": "Feature", "properties": { "name_long": "Tiny Road", "name_short": "TR" }, "geometry": { "type": "LineString", "coordinates": [ [ 0.0, 0.03 ], [ 0.0001, 0.03 ] ] } }
+]
+}

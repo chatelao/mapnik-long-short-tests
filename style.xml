@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Map srs="+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs" background-color="white">
+  <Style name="roads-style">
+    <Rule>
+      <LineSymbolizer stroke="black" stroke-width="1" />
+    </Rule>
+    <Rule>
+      <!-- Attempt to render the long name first -->
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="black" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false">[name_long]</TextSymbolizer>
+      <!-- If the long name didn't fit (and overlap isn't allowed), attempt to render the short name -->
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="red" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false">[name_short]</TextSymbolizer>
+    </Rule>
+  </Style>
+  <Layer name="roads-layer" srs="+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs">
+    <StyleName>roads-style</StyleName>
+    <Datasource>
+      <Parameter name="type">geojson</Parameter>
+      <Parameter name="file">data.geojson</Parameter>
+    </Datasource>
+  </Layer>
+</Map>
