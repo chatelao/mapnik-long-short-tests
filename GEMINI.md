@@ -23,3 +23,6 @@ text-allow-overlap: false;
 
 - Try to render a minimal, static setup of text from this github repo with github action workflows to verify if the mapping works.
 - Provide the intermediate and final resulting outputs as downloadable assets.
+
+# Background
+- Trying to prove the https://github.com/giggls/osml10n/issues/58 idea.
