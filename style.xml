@@ -6,10 +6,15 @@
     </Rule>
     <Rule>
       <!-- Prefer the long name if the road is long enough.
-           Using placement="point" ensures that only one label is rendered per feature
-           due to collision at the centroid, providing the desired "OR" logic. -->
-      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="black" halo-fill="white" halo-radius="1" placement="point" allow-overlap="false" label-position-tolerance="100" minimum-path-length="0.05">[name_long]</TextSymbolizer>
-      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="red" halo-fill="white" halo-radius="1" placement="point" allow-overlap="false" label-position-tolerance="100">[name_short]</TextSymbolizer>
+           - placement="line" ensures the label follows the road and ONLY renders if it fits.
+           - allow-overlap="false" prevents multiple labels from overlapping.
+           - label-position-tolerance="0" forces Mapnik to only try the center of the segment.
+           - By putting both in the same Rule, the long name is tried first. If it fits, it's placed.
+           - The short name is tried second; because it also prefers the center and allow-overlap is false,
+             it will collide with the already-placed long name and be skipped.
+           - If the long name doesn't fit, it isn't placed, allowing the short name to be tried. -->
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="black" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false" label-position-tolerance="0">[name_long]</TextSymbolizer>
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="red" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false" label-position-tolerance="0">[name_short]</TextSymbolizer>
     </Rule>
   </Style>
   <Layer name="roads-layer" srs="+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs">
