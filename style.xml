@@ -5,10 +5,11 @@
       <LineSymbolizer stroke="black" stroke-width="1" />
     </Rule>
     <Rule>
-      <!-- Attempt to render the long name first -->
-      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="black" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false">[name_long]</TextSymbolizer>
-      <!-- If the long name didn't fit (and overlap isn't allowed), attempt to render the short name -->
-      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="red" halo-fill="white" halo-radius="1" placement="line" allow-overlap="false">[name_short]</TextSymbolizer>
+      <!-- Prefer the long name if the road is long enough.
+           Using placement="point" ensures that only one label is rendered per feature
+           due to collision at the centroid, providing the desired "OR" logic. -->
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="black" halo-fill="white" halo-radius="1" placement="point" allow-overlap="false" label-position-tolerance="100" minimum-path-length="0.05">[name_long]</TextSymbolizer>
+      <TextSymbolizer face-name="DejaVu Sans Book" size="12" fill="red" halo-fill="white" halo-radius="1" placement="point" allow-overlap="false" label-position-tolerance="100">[name_short]</TextSymbolizer>
     </Rule>
   </Style>
   <Layer name="roads-layer" srs="+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs">
